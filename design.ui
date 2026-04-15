@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1100</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout_main">
+    <item>
+     <!-- TOP GROUP: First Derivative -->
+     <widget class="QGroupBox" name="groupBox_first">
+      <property name="title">
+       <string>Contours à partir de la dérivée première</string>
+      </property>
+      <layout class="QHBoxLayout" name="hLayout_first">
+
+       <!-- Grayscale image -->
+       <item>
+        <layout class="QVBoxLayout">
+         <item><widget class="QLabel" name="label_gray"><property name="text"><string>Image en niveaux de gris</string></property><property name="alignment"><set>Qt::AlignHCenter</set></property></widget></item>
+         <item>
+          <widget class="QLabel" name="GrayImg">
+           <property name="minimumSize"><size><width>200</width><height>160</height></size></property>
+           <property name="frameShape"><enum>QFrame::Box</enum></property>
+           <property name="text"><string></string></property>
+           <property name="scaledContents"><bool>true</bool></property>
+          </widget>
+         </item>
+         <item><widget class="QPushButton" name="BrowseBtn"><property name="text"><string>Parcourir</string></property></widget></item>
+        </layout>
+       </item>
+
+       <!-- Prewitt/Sobel filter -->
+       <item>
+        <widget class="QGroupBox" name="groupBox_filter">
+         <property name="title"><string>Filtres Prewitt/Sobel</string></property>
+         <layout class="QVBoxLayout">
+          <item><widget class="QRadioButton" name="radioPrewitt"><property name="text"><string>Filtre Prewitt</string></property></widget></item>
+          <item><widget class="QRadioButton" name="radioSobel"><property name="text"><string>Filtre Sobel</string></property><property name="checked"><bool>true</bool></property></widget></item>
+          <item><widget class="QPushButton" name="ValidateFilterBtn"><property name="text"><string>Valider</string></property></widget></item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- Contour image -->
+       <item>
+        <layout class="QVBoxLayout">
+         <item><widget class="QLabel" name="label_contours"><property name="text"><string>Image Contours</string></property><property name="alignment"><set>Qt::AlignHCenter</set></property></widget></item>
+         <item>
+          <widget class="QLabel" name="FilteredImg">
+           <property name="minimumSize"><size><width>200</width><height>160</height></size></property>
+           <property name="frameShape"><enum>QFrame::Box</enum></property>
+           <property name="text"><string></string></property>
+           <property name="scaledContents"><bool>true</bool></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+
+       <!-- Thresholding -->
+       <item>
+        <widget class="QGroupBox" name="groupBox_thresh">
+         <property name="title"><string>Seuillage (à partir du Gradient)</string></property>
+         <layout class="QVBoxLayout">
+          <item>
+           <layout class="QHBoxLayout">
+            <item><widget class="QLabel" name="label_seuil1"><property name="text"><string>Seuil 1</string></property></widget></item>
+            <item><widget class="QLineEdit" name="Threshold_1"><property name="text"><string>37</string></property></widget></item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout">
+            <item><widget class="QLabel" name="label_seuil2"><property name="text"><string>Seuil 2</string></property></widget></item>
+            <item><widget class="QLineEdit" name="Threshold_2"><property name="text"><string>100</string></property></widget></item>
+           </layout>
+          </item>
+          <item><widget class="QPushButton" name="ValidateThreshBtn"><property name="text"><string>Valider</string></property></widget></item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- Segmented image -->
+       <item>
+        <layout class="QVBoxLayout">
+         <item><widget class="QLabel" name="label_segmented"><property name="text"><string>Image segmentée</string></property><property name="alignment"><set>Qt::AlignHCenter</set></property></widget></item>
+         <item>
+          <widget class="QLabel" name="SegmentedImg">
+           <property name="minimumSize"><size><width>200</width><height>160</height></size></property>
+           <property name="frameShape"><enum>QFrame::Box</enum></property>
+           <property name="text"><string></string></property>
+           <property name="scaledContents"><bool>true</bool></property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+
+      </layout>
+     </widget>
+    </item>
+
+    <item>
+     <!-- BOTTOM GROUP: Second Derivative -->
+     <widget class="QGroupBox" name="groupBox_second">
+      <property name="title">
+       <string>Contours à partir de la dérivée seconde</string>
+      </property>
+      <layout class="QHBoxLayout" name="hLayout_second">
+
+       <!-- Laplacian -->
+       <item>
+        <layout class="QVBoxLayout">
+         <item><widget class="QLabel" name="label_lap"><property name="text"><string>Laplacien</string></property><property name="alignment"><set>Qt::AlignHCenter</set></property></widget></item>
+         <item>
+          <widget class="QLabel" name="LaplacienImg">
+           <property name="minimumSize"><size><width>250</width><height>200</height></size></property>
+           <property name="frameShape"><enum>QFrame::Box</enum></property>
+           <property name="text"><string></string></property>
+           <property name="scaledContents"><bool>true</bool></property>
+          </widget>
+         </item>
+         <item><widget class="QPushButton" name="LaplacienBtn"><property name="text"><string>Appliquer le Laplacien</string></property></widget></item>
+        </layout>
+       </item>
+
+       <!-- LoG -->
+       <item>
+        <layout class="QVBoxLayout">
+         <item><widget class="QLabel" name="label_log"><property name="text"><string>LoG</string></property><property name="alignment"><set>Qt::AlignHCenter</set></property></widget></item>
+         <item>
+          <widget class="QLabel" name="LoGImg">
+           <property name="minimumSize"><size><width>250</width><height>200</height></size></property>
+           <property name="frameShape"><enum>QFrame::Box</enum></property>
+           <property name="text"><string></string></property>
+           <property name="scaledContents"><bool>true</bool></property>
+          </widget>
+         </item>
+         <item><widget class="QPushButton" name="LoGBtn"><property name="text"><string>Appliquer le LoG</string></property></widget></item>
+        </layout>
+       </item>
+
+       <!-- Canny -->
+       <item>
+        <layout class="QVBoxLayout">
+         <item><widget class="QLabel" name="label_canny"><property name="text"><string>Canny</string></property><property name="alignment"><set>Qt::AlignHCenter</set></property></widget></item>
+         <item>
+          <widget class="QLabel" name="CannyImg">
+           <property name="minimumSize"><size><width>250</width><height>200</height></size></property>
+           <property name="frameShape"><enum>QFrame::Box</enum></property>
+           <property name="text"><string></string></property>
+           <property name="scaledContents"><bool>true</bool></property>
+          </widget>
+         </item>
+         <item><widget class="QPushButton" name="CannyBtn"><property name="text"><string>Appliquer le Canny</string></property></widget></item>
+        </layout>
+       </item>
+
+      </layout>
+     </widget>
+    </item>
+
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect><x>0</x><y>0</y><width>1100</width><height>22</height></rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
